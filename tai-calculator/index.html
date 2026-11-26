@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Singapore Mahjong 台 Calculator · How Many Tai Is My Hand? · SG Mahjong</title>
+  <meta name="description" content="Free Singapore and Malaysia mahjong tai (台) calculator. Tick your sets, flowers and animals to see the 台, the table limit and what each player pays, on a discard or self-drawn.">
+  <link rel="canonical" href="https://sgmahjong.tangrick.com/tai-calculator/">
+  <meta name="apple-itunes-app" content="app-id=6829129953">
+  <meta name="theme-color" content="#04190f">
+  <meta property="og:title" content="Singapore Mahjong 台 Calculator">
+  <meta property="og:description" content="Tick your sets, flowers and animals to see the 台 and what everyone pays.">
+  <meta property="og:image" content="https://sgmahjong.tangrick.com/assets/og-image.jpg">
+  <meta property="og:url" content="https://sgmahjong.tangrick.com/tai-calculator/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="apple-touch-icon" href="/img/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="/assets/site.js" defer></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Singapore Mahjong 台 Calculator",
+   "url": "https://sgmahjong.tangrick.com/tai-calculator/", "applicationCategory": "GameApplication",
+   "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/img/icon.png" alt=""><span>SG Mahjong</span></a>
+      <nav aria-label="Main">
+        <a class="hide-sm" href="/">Home</a>
+        <a href="/rules/">Rules</a>
+        <a href="/tai-calculator/" aria-current="page">台 Calculator</a>
+        <a class="hide-sm" href="/support/">Support</a>
+        <a class="pill" href="https://apps.apple.com/app/sg-mahjong/id6829129953">Get the app</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="s-hero">
+        <span class="eyebrow rise">Singapore &amp; Malaysia</span>
+        <h1 class="rise" style="--dd:.08s">台 <span class="gold-text">Calculator</span></h1>
+        <p class="rise" style="--dd:.16s">Tick what's in the winning hand to see its 台 and what each player pays. Scoring follows the <a href="/rules/">Singapore rules</a> used in the SG Mahjong app.</p>
+      </section>
+
+      <form class="calc" id="calc" onsubmit="return false">
+        <div class="calc-in">
+          <fieldset>
+            <legend>Table</legend>
+            <label class="inline">台 limit
+              <select name="limit">
+                <option value="3">3 台</option>
+                <option value="4">4 台</option>
+                <option value="5" selected>5 台</option>
+                <option value="6">6 台</option>
+                <option value="8">8 台</option>
+                <option value="10">10 台</option>
+                <option value="0">No limit</option>
+              </select>
+            </label>
+            <label class="inline">Your seat
+              <select name="seat"><option value="0">East 東</option><option value="1">South 南</option><option value="2">West 西</option><option value="3">North 北</option></select>
+            </label>
+            <label class="inline">Round
+              <select name="round"><option value="0">East 東</option><option value="1">South 南</option><option value="2">West 西</option><option value="3">North 北</option></select>
+            </label>
+            <label class="inline">Payment
+              <select name="payout"><option value="all">Everyone pays</option><option value="shooter">Shooter pays all</option></select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>How did you win?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="win" value="discard" checked><span>On a discard</span></label>
+              <label class="opt"><input type="radio" name="win" value="self"><span>Self-drawn 自摸</span></label>
+            </div>
+            <p class="hint">Extras:</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="x" value="concealed" data-self><span>门清 Fully concealed <em>1</em></span></label>
+              <label class="opt"><input type="checkbox" name="x" value="flowerRep"><span>花上 Flower replacement <em>1</em></span></label>
+              <label class="opt"><input type="checkbox" name="x" value="kongRep"><span>杠上 Kong replacement <em>1</em></span></label>
+              <label class="opt"><input type="checkbox" name="x" value="rob" data-discard><span>抢杠 Robbing the kong <em>1</em></span></label>
+              <label class="opt"><input type="checkbox" name="x" value="last"><span>海底捞月 Last tile <em>1</em></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Hand shape</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="shape" value="mixed" checked><span>Mixed sets</span></label>
+              <label class="opt"><input type="radio" name="shape" value="chows"><span>平胡 Four chows</span></label>
+              <label class="opt"><input type="radio" name="shape" value="pongs"><span>碰碰胡 All pongs <em>2</em></span></label>
+            </div>
+            <p class="hint" id="chow-hint" hidden>平胡 needs a plain pair (not a dragon or your seat or round wind), a two-sided wait or a self-draw, and at least one concealed set. With flowers or animals it is 小平胡, 1 台.</p>
+            <p class="hint">Suits:</p>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="flush" value="none" checked><span>Mixed suits</span></label>
+              <label class="opt"><input type="radio" name="flush" value="half"><span>混一色 Half flush <em>2</em></span></label>
+              <label class="opt"><input type="radio" name="flush" value="full"><span>清一色 Full flush <em>4</em></span></label>
+              <label class="opt"><input type="radio" name="flush" value="green"><span>绿一色 Pure green <em>4</em></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset id="sets">
+            <legend>Pongs and kongs <small>dragons and winds</small></legend>
+            <div class="opts">
+              <label class="opt tileopt"><input type="checkbox" name="dragon" value="0"><span><i class="tile r" aria-hidden="true">中</i>Red</span></label>
+              <label class="opt tileopt"><input type="checkbox" name="dragon" value="1"><span><i class="tile g" aria-hidden="true">發</i>Green</span></label>
+              <label class="opt tileopt"><input type="checkbox" name="dragon" value="2"><span><i class="tile wd" aria-hidden="true"></i>White</span></label>
+            </div>
+            <div class="opts" style="margin-top:8px">
+              <label class="opt tileopt"><input type="checkbox" name="wind" value="0"><span><i class="tile" aria-hidden="true">東</i>East</span></label>
+              <label class="opt tileopt"><input type="checkbox" name="wind" value="1"><span><i class="tile" aria-hidden="true">南</i>South</span></label>
+              <label class="opt tileopt"><input type="checkbox" name="wind" value="2"><span><i class="tile" aria-hidden="true">西</i>West</span></label>
+              <label class="opt tileopt"><input type="checkbox" name="wind" value="3"><span><i class="tile" aria-hidden="true">北</i>North</span></label>
+            </div>
+            <p class="hint">Only your seat wind and the round's wind score. Special pairs:</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="p" value="lesserDragons"><span>小三元 Two dragon pongs + dragon pair <em>+1</em></span></label>
+              <label class="opt"><input type="checkbox" name="p" value="lesserWinds"><span>小四喜 Three wind pongs + wind pair <em>2</em></span></label>
+              <label class="opt"><input type="checkbox" name="p" value="mixedTerm"><span>混老头 Only 1s, 9s and honours <em>+2</em></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Flowers and animals</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="animal" value="cat"><span>貓 Cat</span></label>
+              <label class="opt"><input type="checkbox" name="animal" value="rat"><span>鼠 Rat</span></label>
+              <label class="opt"><input type="checkbox" name="animal" value="rooster"><span>雞 Rooster</span></label>
+              <label class="opt"><input type="checkbox" name="animal" value="centipede"><span>蜈蚣 Centipede</span></label>
+            </div>
+            <p class="hint">Flowers and seasons (1 East, 2 South, 3 West, 4 North):</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="flower" value="1"><span>Flower 1</span></label>
+              <label class="opt"><input type="checkbox" name="flower" value="2"><span>Flower 2</span></label>
+              <label class="opt"><input type="checkbox" name="flower" value="3"><span>Flower 3</span></label>
+              <label class="opt"><input type="checkbox" name="flower" value="4"><span>Flower 4</span></label>
+            </div>
+            <div class="opts" style="margin-top:8px">
+              <label class="opt"><input type="checkbox" name="season" value="1"><span>Season 1</span></label>
+              <label class="opt"><input type="checkbox" name="season" value="2"><span>Season 2</span></label>
+              <label class="opt"><input type="checkbox" name="season" value="3"><span>Season 3</span></label>
+              <label class="opt"><input type="checkbox" name="season" value="4"><span>Season 4</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Limit hand?</legend>
+            <select name="limitHand" aria-label="Limit hand">
+              <option value="">None</option>
+              <option value="十三幺|Thirteen Wonders|13">十三幺 Thirteen Wonders</option>
+              <option value="字一色|All Honours|10">字一色 All Honours</option>
+              <option value="清老头|Pure Terminals|10">清老头 Pure Terminals</option>
+              <option value="十八罗汉|Eighteen Arhats (four kongs)|10">十八罗汉 Four kongs</option>
+              <option value="四暗刻|Hidden Treasure|10">四暗刻 Four concealed pongs, self-drawn</option>
+              <option value="九莲宝灯|Nine Gates|10">九莲宝灯 Nine Gates</option>
+              <option value="天胡|Heavenly Hand|10">天胡 Heavenly Hand</option>
+              <option value="地胡|Earthly Hand|10">地胡 Earthly Hand</option>
+              <option value="人胡|Humanly Hand|10">人胡 Humanly Hand</option>
+            </select>
+            <p class="hint">大三元, 大四喜, 花胡 and 清一色平胡 are found for you from the boxes above.</p>
+          </fieldset>
+        </div>
+
+        <a class="mini" id="mini" href="#result" aria-hidden="true"><b id="mini-tai">0 台</b><span id="mini-pay">Tick what’s in the hand</span></a>
+        <aside class="result" id="result" aria-live="polite">
+          <div class="total"><span id="out-tai">0</span><small>台</small></div>
+          <p class="cap" id="out-cap"></p>
+          <ul id="out-lines"><li class="empty">Tick what's in the hand.</li></ul>
+          <dl class="pay" id="out-pay"></dl>
+          <p class="warn" id="out-warn"></p>
+          <p class="fine" id="out-bite"></p>
+          <button type="reset" class="btn reset">Clear</button>
+        </aside>
+      </form>
+
+      <div class="contact" style="margin-top:0">
+        <div>
+          <h2>Let the app count it</h2>
+          <p>SG Mahjong scores every hand line by line, pays 咬到 the moment it happens and warns you before a 包 discard. Free on iPhone and iPad, with no ads and no purchase required to play.</p>
+        </div>
+        <a class="btn" href="https://apps.apple.com/app/sg-mahjong/id6829129953">Download on the App Store</a>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <span>© 2026 Yew Huat Tang · Points only, no cash value</span>
+      <span><a href="/rules/">Rules</a> · <a href="/tai-calculator/">台 Calculator</a> · <a href="/support/">Support</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></span>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    var form = document.getElementById('calc');
+    var $ = function (id) { return document.getElementById(id); };
+    var WIND = ['East', 'South', 'West', 'North'];
+    var DRAGON = ['Red', 'Green', 'White'];
+
+    function vals(name) {
+      return Array.prototype.filter.call(form.querySelectorAll('[name="' + name + '"]'), function (e) { return e.checked; })
+        .map(function (e) { return e.value; });
+    }
+    function radio(name) { var v = vals(name); return v[0]; }
+    function has(name, v) { return vals(name).indexOf(String(v)) >= 0; }
+    function unit(t) { return t > 0 ? Math.pow(2, Math.min(t, 20) - 1) : 0; }
+    function fmt(n) { return n.toLocaleString('en-SG') + (n === 1 ? ' pt' : ' pts'); }
+
+    function update() {
+      var limit = +form.limit.value;
+      var seat = +form.seat.value, round = +form.round.value;
+      var self = radio('win') === 'self';
+      var shooter = form.payout.value === 'shooter';
+      var shape = radio('shape'), flush = radio('flush');
+      var chows = shape === 'chows', pongs = shape === 'pongs';
+
+      // Keep the form consistent.
+      form.querySelectorAll('[name="dragon"],[name="wind"]').forEach(function (e) { e.disabled = chows; if (chows) e.checked = false; });
+      var dragons = vals('dragon'), winds = vals('wind').map(Number);
+      setOpt('lesserDragons', dragons.length === 2 && !chows);
+      setOpt('lesserWinds', winds.length === 3 && !chows);
+      setOpt('mixedTerm', pongs && flush !== 'full' && flush !== 'green');
+      form.querySelectorAll('[data-self]').forEach(function (e) { e.disabled = !self; if (!self) e.checked = false; });
+      form.querySelectorAll('[data-discard]').forEach(function (e) { e.disabled = self; if (self) e.checked = false; });
+      $('chow-hint').hidden = !chows;
+
+      var animals = vals('animal'), flowers = vals('flower').map(Number), seasons = vals('season').map(Number);
+      var bonusCount = animals.length + flowers.length + seasons.length;
+      var lines = [], warn = '';
+
+      // ---- Limit hands ----
+      var lh = form.limitHand.value ? form.limitHand.value.split('|') : null;
+      if (!lh && flowers.length === 4 && seasons.length === 4) lh = self ? ['花胡', 'All Flowers & Seasons', '12'] : ['七抢一', 'Seven Flowers Robbing the Eighth', '10'];
+      if (!lh && dragons.length === 3) lh = ['大三元', 'Three Great Scholars', '10'];
+      if (!lh && winds.length === 4) lh = ['大四喜', 'Four Great Blessings', '12'];
+      if (!lh && chows && flush === 'full' && bonusCount === 0) lh = ['清一色平胡', 'Full Flush Sequence Hand', '10'];
+
+      var total, raw, capped = false, double = false;
+      if (lh) {
+        total = limit > 0 ? limit : +lh[2];
+        raw = total;
+        lines.push([lh[0] + ' ' + lh[1], limit > 0 ? 'Limit' : lh[2]]);
+        double = limit > 0 && lh[0] === '十三幺';
+        $('out-cap').textContent = limit > 0 ? 'Limit hand: pays the ' + limit + ' 台 limit' + (double ? ', and everyone pays double.' : '.') : 'Limit hand at a table with no limit.';
+      } else {
+        dragons.forEach(function (d) { lines.push([DRAGON[d] + ' dragon pong', 1]); });
+        if (winds.indexOf(seat) >= 0) lines.push(['Seat wind pong 门风 (' + WIND[seat] + ')', 1]);
+        if (winds.indexOf(round) >= 0) lines.push(['Round wind pong 圈风 (' + WIND[round] + ')', 1]);
+        if (has('p', 'lesserDragons')) lines.push(['小三元 Three lesser scholars', 1]);
+        if (has('p', 'lesserWinds')) lines.push(['小四喜 Four lesser blessings', 2]);
+        if (pongs) {
+          lines.push(['碰碰胡 All pongs', 2]);
+          if (has('p', 'mixedTerm')) lines.push(['混老头 Mixed terminals', 2]);
+        }
+        if (flush === 'half') lines.push(['混一色 Half flush', 2]);
+        if (flush === 'full') lines.push(['清一色 Full flush', 4]);
+        if (flush === 'green') lines.push(['绿一色 Pure green', 4]);
+        if (pongs && flush === 'full') lines.push(['清一色碰碰胡 Full flush all pongs', 2]);
+        if (chows) lines.push(bonusCount === 0 ? ['平胡 Sequence hand', 4] : ['小平胡 Lesser sequence hand', 1]);
+        if (has('x', 'concealed')) lines.push(['门清 Fully concealed', 1]);
+        if (has('x', 'flowerRep')) lines.push(['花上 Win on flower replacement', 1]);
+        if (has('x', 'kongRep')) lines.push(['杠上 Win on kong replacement', 1]);
+        if (has('x', 'rob')) lines.push(['抢杠 Robbing the kong', 1]);
+        if (has('x', 'last')) lines.push(['海底捞月 Last tile', 1]);
+        // Bonus tiles
+        if (animals.length === 4) lines.push(['四動物 All four animals', 5]);
+        else if (animals.length) lines.push(['Animals (' + animals.length + ')', animals.length]);
+        var sn = seat + 1, sf = flowers.indexOf(sn) >= 0, ss = seasons.indexOf(sn) >= 0;
+        if (sf && ss) lines.push(['正花 Seat flower + season', 2]);
+        else if (sf) lines.push(['正花 Seat flower', 1]);
+        else if (ss) lines.push(['正花 Seat season', 1]);
+        if (flowers.length === 4) lines.push(['一台花 All four flowers', 1]);
+        if (seasons.length === 4) lines.push(['一台花 All four seasons', 1]);
+
+        raw = lines.reduce(function (s, l) { return s + l[1]; }, 0);
+        total = limit > 0 ? Math.min(raw, limit) : raw;
+        capped = limit > 0 && raw >= limit;
+        $('out-cap').textContent = !raw ? '' : capped ? (raw > limit ? raw + ' 台 counted, capped at the ' + limit + ' 台 limit.' : 'Reaches the ' + limit + ' 台 limit.') : '';
+        var touched = self || shape !== 'mixed' || flush !== 'none' || form.querySelector('input[type="checkbox"]:checked');
+        if (raw === 0 && touched) warn = 'A hand needs at least 1 台 to win (起胡). Only your seat wind and the round wind score.';
+      }
+
+      // ---- Lines ----
+      var ul = $('out-lines');
+      ul.innerHTML = '';
+      if (!lines.length) { ul.innerHTML = '<li class="empty">Tick what’s in the hand.</li>'; }
+      lines.forEach(function (l) {
+        var li = document.createElement('li');
+        var a = document.createElement('span'); a.textContent = l[0];
+        var b = document.createElement('b'); b.textContent = typeof l[1] === 'number' ? l[1] + ' 台' : l[1] === 'Limit' ? 'Limit' : l[1] + ' 台';
+        li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+      });
+      $('out-tai').textContent = total;
+
+      // ---- Payments ----
+      var u = unit(total) * (double ? 2 : 1), pay = $('out-pay');
+      pay.innerHTML = '';
+      if (total > 0) {
+        var rows;
+        if (self) rows = [['Each of the 3 players', 2 * u], ['You collect', 6 * u]];
+        else if (shooter) rows = [['The discarder', 4 * u], ['The other two', 0], ['You collect', 4 * u]];
+        else rows = [['The discarder', 2 * u], ['Each of the other two', u], ['You collect', 4 * u]];
+        rows.forEach(function (r, i) {
+          var dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = r[0]; dd.textContent = (i === rows.length - 1 ? '' : 'pays ') + fmt(r[1]);
+          if (i === rows.length - 1) { dt.className = dd.className = 'win'; }
+          pay.appendChild(dt); pay.appendChild(dd);
+        });
+      }
+      $('out-warn').textContent = warn;
+      $('mini-tai').textContent = total + ' 台';
+      $('mini-pay').textContent = total > 0 ? 'You collect ' + fmt((self ? 6 : 4) * u) + ' ↓' : 'Tick what’s in the hand';
+
+      // ---- 咬到 already collected ----
+      var bite = 0;
+      if (animals.indexOf('cat') >= 0 && animals.indexOf('rat') >= 0) bite += 1;
+      if (animals.indexOf('rooster') >= 0 && animals.indexOf('centipede') >= 0) bite += 1;
+      if (animals.length === 4) bite += 2;
+      [1, 2, 3, 4].forEach(function (n) { if (flowers.indexOf(n) >= 0 && seasons.indexOf(n) >= 0) bite += 1; });
+      if (flowers.length === 4) bite += 2;
+      if (seasons.length === 4) bite += 2;
+      $('out-bite').textContent = bite ? 'Plus 咬到 already collected during the hand: ' + fmt(bite) + ' from each player.' : '';
+    }
+
+    function setOpt(v, on) {
+      var e = form.querySelector('[name="p"][value="' + v + '"]');
+      e.disabled = !on; if (!on) e.checked = false;
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('reset', function () { setTimeout(update, 0); });
+    update();
+  })();
+  </script>
+</body>
+</html>
