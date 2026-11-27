@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Singapore Mahjong 台 Calculator · How Many Tai Is My Hand? · SG Mahjong</title>
-  <meta name="description" content="Free Singapore and Malaysia mahjong tai (台) calculator. Tick your sets, flowers and animals to see the 台, the table limit and what each player pays, on a discard or self-drawn.">
+  <meta name="description" content="Free Singapore and Malaysia mahjong tai (台) calculator. Tick your sets, flowers and animals to see the 台, the table limit and what each player gives, on a discard or self-drawn.">
   <link rel="canonical" href="https://sgmahjong.tangrick.com/tai-calculator/">
   <meta name="apple-itunes-app" content="app-id=6829129953">
   <meta name="theme-color" content="#04190f">
   <meta property="og:title" content="Singapore Mahjong 台 Calculator">
-  <meta property="og:description" content="Tick your sets, flowers and animals to see the 台 and what everyone pays.">
+  <meta property="og:description" content="Tick your sets, flowers and animals to see the 台 and what everyone gives.">
   <meta property="og:image" content="https://sgmahjong.tangrick.com/assets/og-image.jpg">
   <meta property="og:url" content="https://sgmahjong.tangrick.com/tai-calculator/">
   <meta property="og:type" content="website">
@@ -42,7 +42,7 @@
       <section class="s-hero">
         <span class="eyebrow rise">Singapore &amp; Malaysia</span>
         <h1 class="rise" style="--dd:.08s">台 <span class="gold-text">Calculator</span></h1>
-        <p class="rise" style="--dd:.16s">Tick what's in the winning hand to see its 台 and what each player pays. Scoring follows the <a href="/rules/">Singapore rules</a> used in the SG Mahjong app.</p>
+        <p class="rise" style="--dd:.16s">Tick what's in the winning hand to see its 台 and what each player gives. Scoring follows the <a href="/rules/">Singapore rules</a> used in the SG Mahjong app.</p>
       </section>
 
       <form class="calc" id="calc" onsubmit="return false">
@@ -66,8 +66,8 @@
             <label class="inline">Round
               <select name="round"><option value="0">East 東</option><option value="1">South 南</option><option value="2">West 西</option><option value="3">North 北</option></select>
             </label>
-            <label class="inline">Payment
-              <select name="payout"><option value="all">Everyone pays</option><option value="shooter">Shooter pays all</option></select>
+            <label class="inline">Who gives
+              <select name="payout"><option value="all">Everyone gives</option><option value="shooter">Shooter gives all</option></select>
             </label>
           </fieldset>
 
@@ -181,7 +181,7 @@
       <div class="contact" style="margin-top:0">
         <div>
           <h2>Let the app count it</h2>
-          <p>SG Mahjong scores every hand line by line, pays 咬到 the moment it happens and warns you before a 包 discard. Free on iPhone and iPad, with no ads and no purchase required to play.</p>
+          <p>SG Mahjong scores every hand line by line, scores 咬到 the moment it happens and warns you before a 包 discard. Free on iPhone and iPad, with no ads and no purchase required to play.</p>
         </div>
         <a class="btn" href="https://apps.apple.com/app/sg-mahjong/id6829129953">Download on the App Store</a>
       </div>
@@ -244,7 +244,7 @@
         raw = total;
         lines.push([lh[0] + ' ' + lh[1], limit > 0 ? 'Limit' : lh[2]]);
         double = limit > 0 && lh[0] === '十三幺';
-        $('out-cap').textContent = limit > 0 ? 'Limit hand: pays the ' + limit + ' 台 limit' + (double ? ', and everyone pays double.' : '.') : 'Limit hand at a table with no limit.';
+        $('out-cap').textContent = limit > 0 ? 'Limit hand: scores the ' + limit + ' 台 limit' + (double ? ', and everyone gives double.' : '.') : 'Limit hand at a table with no limit.';
       } else {
         dragons.forEach(function (d) { lines.push([DRAGON[d] + ' dragon pong', 1]); });
         if (winds.indexOf(seat) >= 0) lines.push(['Seat wind pong 门风 (' + WIND[seat] + ')', 1]);
@@ -300,19 +300,19 @@
       pay.innerHTML = '';
       if (total > 0) {
         var rows;
-        if (self) rows = [['Each of the 3 players', 2 * u], ['You collect', 6 * u]];
-        else if (shooter) rows = [['The discarder', 4 * u], ['The other two', 0], ['You collect', 4 * u]];
-        else rows = [['The discarder', 2 * u], ['Each of the other two', u], ['You collect', 4 * u]];
+        if (self) rows = [['Each of the 3 players', 2 * u], ['You gain', 6 * u]];
+        else if (shooter) rows = [['The discarder', 4 * u], ['The other two', 0], ['You gain', 4 * u]];
+        else rows = [['The discarder', 2 * u], ['Each of the other two', u], ['You gain', 4 * u]];
         rows.forEach(function (r, i) {
           var dt = document.createElement('dt'), dd = document.createElement('dd');
-          dt.textContent = r[0]; dd.textContent = (i === rows.length - 1 ? '' : 'pays ') + fmt(r[1]);
+          dt.textContent = r[0]; dd.textContent = (i === rows.length - 1 ? '' : 'gives ') + fmt(r[1]);
           if (i === rows.length - 1) { dt.className = dd.className = 'win'; }
           pay.appendChild(dt); pay.appendChild(dd);
         });
       }
       $('out-warn').textContent = warn;
       $('mini-tai').textContent = total + ' 台';
-      $('mini-pay').textContent = total > 0 ? 'You collect ' + fmt((self ? 6 : 4) * u) + ' ↓' : 'Tick what’s in the hand';
+      $('mini-pay').textContent = total > 0 ? 'You gain ' + fmt((self ? 6 : 4) * u) + ' ↓' : 'Tick what’s in the hand';
 
       // ---- 咬到 already collected ----
       var bite = 0;
