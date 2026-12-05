@@ -228,7 +228,8 @@ section.block { padding: 120px 0; position: relative; }
 
 /* ---------- Modes ---------- */
 .modes { display: grid; gap: 22px; grid-template-columns: 1fr; }
-@media (min-width: 860px) { .modes { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) { .modes { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1180px) { .modes { grid-template-columns: repeat(4, 1fr); } }
 .mode {
   position: relative; border-radius: 24px; padding: 30px 28px 32px; overflow: hidden; isolation: isolate;
   border: 1px solid rgba(255,255,255,.12);
@@ -238,6 +239,7 @@ section.block { padding: 120px 0; position: relative; }
 }
 .mode:hover { transform: translateY(-6px); }
 .mode.single { --c1: #b3221c; --c2: #5a0d0b; }
+.mode.public { --c1: #12806f; --c2: #06362f; }
 .mode.lan { --c1: #234a9a; --c2: #0c1c45; }
 .mode.online { --c1: #5a2f9e; --c2: #22103f; }
 .mode::before { content: attr(data-zh); position: absolute; right: -10px; bottom: -40px; font-family: var(--serif); font-weight: 900; font-size: 180px; line-height: 1; color: rgba(255,255,255,.07); z-index: -1; }
