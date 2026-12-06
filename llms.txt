@@ -1,0 +1,17 @@
+# SG Mahjong
+
+> SG Mahjong (新加坡麻將) is a free Singapore and Malaysia mahjong game for iPhone and iPad, by Yew Huat Tang. It plays the full Singapore rules: 148 tiles with flowers, seasons and the four animals (cat, rat, rooster, centipede) that "bite", and real 台 (tai) scoring. No ads, no purchase required to play, and points have no cash value.
+
+- App Store: https://apps.apple.com/app/sg-mahjong/id6829129953
+- Platforms: iPhone and iPad (landscape)
+- Ways to play: single player against 3 computer players; public tables with anyone online; up to four players on the same Wi-Fi; private online tables with Game Center friends. Empty seats are filled by bots.
+- Progression: eleven ranks from 新手 Rookie to 雀神 God of Mahjong; bots get stronger as you climb. Career syncs through iCloud.
+- Extras: Game Center leaderboard, Hall of Fame for hands of 5 台 or more, AI hints, Daily Deal, Training Ground. Pong, chow, kong and win are called out in Mandarin.
+
+## Pages
+
+- [Singapore Mahjong rules and 台 scoring guide](https://sgmahjong.tangrick.com/rules/): the 148 tiles, animals, flowers, claiming pong/chow/kong, every 台 and limit hand, payouts and 包.
+- [Singapore Mahjong 台 calculator](https://sgmahjong.tangrick.com/tai-calculator/): free web tool to count the 台 in a hand and what each player pays.
+- [Support and FAQ](https://sgmahjong.tangrick.com/support/): ranks, playing with friends, leaderboard, reporting players, contact.
+- [Privacy policy](https://sgmahjong.tangrick.com/privacy/): no accounts, no ads, no tracking.
+- [Terms of use](https://sgmahjong.tangrick.com/terms/)
